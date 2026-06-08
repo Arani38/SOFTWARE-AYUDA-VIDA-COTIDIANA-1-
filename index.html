@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente Virtual de Vida Cotidiana</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegacion principal">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">AV</span>
+        <div>
+          <h1>Asistente Vida</h1>
+          <p>Gestion diaria inteligente</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a class="nav-link active" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#agenda">Agenda</a>
+        <a class="nav-link" href="#recordatorios">Recordatorios</a>
+        <a class="nav-link" href="#chat">Chat</a>
+      </nav>
+
+      <section class="accessibility-panel" aria-labelledby="accesibilidad-titulo">
+        <h2 id="accesibilidad-titulo">Accesibilidad</h2>
+        <label class="toggle-row">
+          <input type="checkbox" id="contrastToggle">
+          <span>Alto contraste</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="largeTextToggle">
+          <span>Texto grande</span>
+        </label>
+      </section>
+    </aside>
+
+    <main class="content">
+      <header class="topbar" id="inicio">
+        <div>
+          <p class="eyebrow">Panel principal</p>
+          <h2>Hola, Carolina. Organiza tu dia con claridad.</h2>
+        </div>
+        <div class="date-card" aria-label="Fecha actual">
+          <span id="currentDate">Hoy</span>
+          <strong id="currentTime">00:00</strong>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Resumen del dia">
+        <article class="summary-card">
+          <span class="summary-label">Tareas pendientes</span>
+          <strong id="taskCount">3</strong>
+          <p>Prioriza lo importante antes del mediodia.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Recordatorios</span>
+          <strong id="reminderCount">2</strong>
+          <p>Medicinas, pagos y compromisos personales.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Bienestar</span>
+          <strong>Activo</strong>
+          <p>Pausas, hidratacion y habitos saludables.</p>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel" id="agenda">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Agenda</p>
+              <h3>Actividades de hoy</h3>
+            </div>
+            <button class="icon-button" id="completeFirstTask" title="Completar primera tarea">✓</button>
+          </div>
+
+          <ul class="task-list" id="taskList">
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Revisar correos importantes</span>
+              </label>
+              <time>8:30 a. m.</time>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Preparar evidencia del proyecto</span>
+              </label>
+              <time>10:00 a. m.</time>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Caminar 20 minutos</span>
+              </label>
+              <time>5:30 p. m.</time>
+            </li>
+          </ul>
+        </article>
+
+        <article class="panel" id="recordatorios">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Recordatorios</p>
+              <h3>Crear nuevo recordatorio</h3>
+            </div>
+          </div>
+
+          <form class="reminder-form" id="reminderForm">
+            <label for="reminderTitle">Actividad</label>
+            <input type="text" id="reminderTitle" placeholder="Ej: Tomar medicamento" required>
+
+            <label for="reminderTime">Hora</label>
+            <input type="time" id="reminderTime" required>
+
+            <label for="reminderPriority">Prioridad</label>
+            <select id="reminderPriority">
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+
+            <button type="submit">Agregar recordatorio</button>
+          </form>
+
+          <div class="reminder-output" aria-live="polite">
+            <h4>Lista de recordatorios</h4>
+            <ul id="reminderList">
+              <li><span>Pago de servicios</span><strong>Media</strong></li>
+              <li><span>Llamar a mama</span><strong>Alta</strong></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="assistant-panel" id="chat">
+        <div class="assistant-info">
+          <p class="eyebrow">Asistente virtual</p>
+          <h3>Consulta rapida</h3>
+          <p>Este prototipo responde preguntas cotidianas y muestra como seria la interaccion del usuario con el sistema.</p>
+        </div>
+
+        <div class="chat-box">
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="message bot">Hola, soy tu asistente. Puedo ayudarte con agenda, recordatorios y habitos diarios.</div>
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Mensaje para el asistente</label>
+            <input type="text" id="chatInput" placeholder="Escribe: agenda, recordatorio o bienestar" autocomplete="off" required>
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
